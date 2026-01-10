@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:voltvigil_ai/core/theme/app_theme.dart';
 import 'package:voltvigil_ai/domain/entities/meter_reading.dart';
 import 'package:voltvigil_ai/domain/usecases/calculate_electricity_bill.dart';
+import 'package:voltvigil_ai/presentation/views/scanner/meter_scanner_view.dart';
 import 'package:voltvigil_ai/services/firebase_config_service.dart';
 
 /// Bill Calculator Demo Screen
@@ -34,6 +35,11 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
       appBar: AppBar(
         title: Text('app_name'.tr),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.camera_alt),
+            onPressed: () => Get.to(() => const MeterScannerView()),
+            tooltip: 'Scan Meter',
+          ),
           IconButton(
             icon: const Icon(Icons.language),
             onPressed: () {
