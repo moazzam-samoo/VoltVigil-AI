@@ -59,7 +59,7 @@ class AppTheme {
       ),
       
       // Card
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: darkCard,
         elevation: 4,
         shadowColor: electricBlue.withOpacity(0.1),

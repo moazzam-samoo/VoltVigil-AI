@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "910857601904",
+    "project_id": "voltvigil-ai",
+    "storage_bucket": "voltvigil-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:910857601904:android:2022067cecb26c3069c5b5",
+        "android_client_info": {
+          "package_name": "com.voltvigil.voltvigil_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJRwATl0CN6A5ZW9ay3wML0ZucjZGZzcM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

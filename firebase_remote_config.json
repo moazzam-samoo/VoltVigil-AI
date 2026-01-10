@@ -1,0 +1,390 @@
+{
+  "parameters": {
+    "gst_percentage": {
+      "defaultValue": {
+        "value": "0.18"
+      },
+      "description": "General Sales Tax percentage (18%)",
+      "valueType": "NUMBER"
+    },
+    "current_fpa": {
+      "defaultValue": {
+        "value": "3.5"
+      },
+      "description": "Fuel Price Adjustment in PKR per unit",
+      "valueType": "NUMBER"
+    },
+    "income_tax_threshold": {
+      "defaultValue": {
+        "value": "200"
+      },
+      "description": "Units threshold for income tax application",
+      "valueType": "NUMBER"
+    },
+    "income_tax_percentage": {
+      "defaultValue": {
+        "value": "0.075"
+      },
+      "description": "Income tax percentage (7.5%)",
+      "valueType": "NUMBER"
+    },
+    "ke_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "K-Electric: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "ke_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "K-Electric: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "ke_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "K-Electric: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "ke_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "K-Electric: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "ke_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "K-Electric: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "hesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "HESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "hesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "HESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "hesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "HESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "hesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "HESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "hesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "HESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "lesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "LESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "lesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "LESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "lesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "LESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "lesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "LESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "lesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "LESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "fesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "FESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "fesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "FESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "fesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "FESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "fesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "FESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "fesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "FESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "mepco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "MEPCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "mepco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "MEPCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "mepco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "MEPCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "mepco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "MEPCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "mepco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "MEPCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "gepco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "GEPCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "gepco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "GEPCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "gepco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "GEPCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "gepco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "GEPCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "gepco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "GEPCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "pesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "PESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "pesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "PESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "pesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "PESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "pesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "PESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "pesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "PESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "iesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "IESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "iesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "IESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "iesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "IESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "iesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "IESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "iesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "IESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "qesco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "QESCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "qesco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "QESCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "qesco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "QESCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "qesco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "QESCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "qesco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "QESCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "sepco_slab_1_100": {
+      "defaultValue": {
+        "value": "16.0"
+      },
+      "description": "SEPCO: 1-100 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "sepco_slab_101_200": {
+      "defaultValue": {
+        "value": "20.0"
+      },
+      "description": "SEPCO: 101-200 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "sepco_slab_201_300": {
+      "defaultValue": {
+        "value": "22.0"
+      },
+      "description": "SEPCO: 201-300 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "sepco_slab_301_700": {
+      "defaultValue": {
+        "value": "24.0"
+      },
+      "description": "SEPCO: 301-700 units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    },
+    "sepco_slab_700_plus": {
+      "defaultValue": {
+        "value": "30.0"
+      },
+      "description": "SEPCO: 700+ units rate (PKR/unit)",
+      "valueType": "NUMBER"
+    }
+  },
+  "version": {
+    "versionNumber": "1",
+    "updateOrigin": "ADMIN_SDK_NODE",
+    "updateType": "INCREMENTAL_UPDATE",
+    "updateUser": {
+      "email": "voltvigil-admin@firebase.com"
+    }
+  }
+}
