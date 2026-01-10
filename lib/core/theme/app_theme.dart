@@ -1,28 +1,52 @@
 import 'package:flutter/material.dart';
 
-/// VoltVigil AI App Theme
-/// Dark theme with Electric Blue (#007BFF) and Neon Green (#39FF14)
+/// App Theme Configuration
+/// Professional warm color scheme for VoltVigil AI
 class AppTheme {
-  // Brand Colors
-  static const Color electricBlue = Color(0xFF007BFF);
-  static const Color neonGreen = Color(0xFF39FF14);
+  AppTheme._(); // Private constructor
   
-  // Dark Theme Colors
-  static const Color darkBackground = Color(0xFF121212);
-  static const Color darkSurface = Color(0xFF1E1E1E);
-  static const Color darkCard = Color(0xFF2A2A2A);
+  // Brand Colors - Warm Professional Palette
+  static const Color warmAmber = Color(0xFFFF9800); // Warm amber/orange
+  static const Color deepOrange = Color(0xFFFF6F00); // Deep orange accent
+  static const Color softTeal = Color(0xFF00BCD4); // Soft teal for highlights
+  static const Color warmGold = Color(0xFFFFC107); // Warm gold
+  
+  // Background Colors - Lighter, Warmer
+  static const Color darkBackground = Color(0xFF1A1A2E); // Dark navy blue (warmer)
+  static const Color darkSurface = Color(0xFF16213E); // Slightly lighter surface
+  static const Color darkCard = Color(0xFF0F3460); // Card background with warmth
   
   // Text Colors
-  static const Color textPrimary = Color(0xFFFFFFFF);
-  static const Color textSecondary = Color(0xFFB0B0B0);
-  static const Color textTertiary = Color(0xFF808080);
+  static const Color textPrimary = Color(0xFFF5F5F5); // Off-white
+  static const Color textSecondary = Color(0xFFB0BEC5); // Light gray
   
-  // Status Colors
-  static const Color success = neonGreen;
-  static const Color error = Color(0xFFFF3B30);
-  static const Color warning = Color(0xFFFFCC00);
-  static const Color info = electricBlue;
+  // Gradients - Warm Glow
+  static const LinearGradient warmGradient = LinearGradient(
+    colors: [warmAmber, deepOrange],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
   
+  static const LinearGradient accentGradient = LinearGradient(
+    colors: [softTeal, warmGold],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  // Glow Effects
+  static BoxShadow warmGlow = BoxShadow(
+    color: warmAmber.withOpacity(0.4),
+    blurRadius: 20,
+    spreadRadius: 2,
+  );
+  
+  static BoxShadow accentGlow = BoxShadow(
+    color: softTeal.withOpacity(0.3),
+    blurRadius: 15,
+    spreadRadius: 1,
+  );
+  
+  /// Dark Theme with Warm Professional Colors
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
@@ -30,67 +54,67 @@ class AppTheme {
       
       // Color Scheme
       colorScheme: ColorScheme.dark(
-        primary: electricBlue,
-        secondary: neonGreen,
+        primary: warmAmber,
+        secondary: softTeal,
         surface: darkSurface,
-        background: darkBackground,
-        error: error,
-        onPrimary: Colors.white,
-        onSecondary: Colors.black,
         onSurface: textPrimary,
-        onBackground: textPrimary,
-        onError: Colors.white,
+        primaryContainer: deepOrange,
+        secondaryContainer: warmGold,
+        error: Colors.red.shade400,
       ),
       
       // Scaffold
       scaffoldBackgroundColor: darkBackground,
       
-      // App Bar
-      appBarTheme: AppBarTheme(
-        backgroundColor: darkSurface,
-        elevation: 0,
-        centerTitle: true,
-        titleTextStyle: TextStyle(
-          color: textPrimary,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-        ),
-        iconTheme: IconThemeData(color: electricBlue),
-      ),
-      
       // Card
       cardTheme: CardThemeData(
         color: darkCard,
         elevation: 4,
-        shadowColor: electricBlue.withOpacity(0.1),
+        shadowColor: warmAmber.withOpacity(0.1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
       ),
       
+      // AppBar
+      appBarTheme: AppBarTheme(
+        backgroundColor: darkSurface,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: const TextStyle(
+          color: textPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+        iconTheme: IconThemeData(color: warmAmber),
+      ),
+      
       // Elevated Button
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: electricBlue,
+          backgroundColor: warmAmber,
           foregroundColor: Colors.white,
-          elevation: 4,
-          shadowColor: electricBlue.withOpacity(0.5),
-          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          elevation: 4,
+          shadowColor: warmAmber.withOpacity(0.4),
+        ),
+      ),
+      
+      // Text Button
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: warmAmber,
         ),
       ),
       
       // Floating Action Button
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: neonGreen,
-        foregroundColor: Colors.black,
-        elevation: 8,
+        backgroundColor: warmAmber,
+        foregroundColor: Colors.white,
+        elevation: 6,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -99,171 +123,55 @@ class AppTheme {
       // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: darkSurface,
+        fillColor: darkCard,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: textTertiary),
+          borderSide: BorderSide(color: warmAmber.withOpacity(0.5)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: textTertiary),
+          borderSide: BorderSide(color: warmAmber.withOpacity(0.3)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: electricBlue, width: 2),
+          borderSide: BorderSide(color: warmAmber, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: error),
+          borderSide: BorderSide(color: Colors.red.shade400),
         ),
         labelStyle: TextStyle(color: textSecondary),
-        hintStyle: TextStyle(color: textTertiary),
-      ),
-      
-      // Switch
-      switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return neonGreen;
-          }
-          return textTertiary;
-        }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return neonGreen.withOpacity(0.5);
-          }
-          return darkCard;
-        }),
-      ),
-      
-      // Bottom Navigation Bar
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: darkSurface,
-        selectedItemColor: electricBlue,
-        unselectedItemColor: textSecondary,
-        type: BottomNavigationBarType.fixed,
-        elevation: 8,
+        hintStyle: TextStyle(color: textSecondary.withOpacity(0.6)),
       ),
       
       // Divider
       dividerTheme: DividerThemeData(
-        color: textTertiary.withOpacity(0.2),
+        color: textSecondary.withOpacity(0.2),
         thickness: 1,
+        space: 16,
       ),
       
-      // Icons
-      iconTheme: IconThemeData(color: electricBlue),
+      // Icon Theme
+      iconTheme: IconThemeData(color: warmAmber),
       
       // Text Theme
-      textTheme: TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.bold,
-          color: textPrimary,
-        ),
-        displayMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.bold,
-          color: textPrimary,
-        ),
-        displaySmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        headlineLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        headlineSmall: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        titleMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: textPrimary,
-        ),
-        titleSmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: textSecondary,
-        ),
-        bodyLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.normal,
-          color: textPrimary,
-        ),
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.normal,
-          color: textPrimary,
-        ),
-        bodySmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.normal,
-          color: textSecondary,
-        ),
-        labelLarge: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: textPrimary,
-        ),
-        labelMedium: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: textSecondary,
-        ),
-        labelSmall: TextStyle(
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
-          color: textTertiary,
-        ),
+      textTheme: const TextTheme(
+        displayLarge: TextStyle(color: textPrimary, fontWeight: FontWeight.bold),
+        displayMedium: TextStyle(color: textPrimary, fontWeight: FontWeight.bold),
+        displaySmall: TextStyle(color: textPrimary, fontWeight: FontWeight.bold),
+        headlineLarge: TextStyle(color: textPrimary, fontWeight: FontWeight.w600),
+        headlineMedium: TextStyle(color: textPrimary, fontWeight: FontWeight.w600),
+        headlineSmall: TextStyle(color: textPrimary, fontWeight: FontWeight.w600),
+        titleLarge: TextStyle(color: textPrimary, fontWeight: FontWeight.w500),
+        titleMedium: TextStyle(color: textPrimary, fontWeight: FontWeight.w500),
+        titleSmall: TextStyle(color: textPrimary, fontWeight: FontWeight.w500),
+        bodyLarge: TextStyle(color: textPrimary),
+        bodyMedium: TextStyle(color: textPrimary),
+        bodySmall: TextStyle(color: textSecondary),
+        labelLarge: TextStyle(color: textPrimary),
+        labelMedium: TextStyle(color: textSecondary),
+        labelSmall: TextStyle(color: textSecondary),
       ),
     );
   }
-  
-  // Gradient Backgrounds for special cards
-  static LinearGradient get electricGradient => LinearGradient(
-    colors: [
-      electricBlue,
-      electricBlue.withOpacity(0.7),
-    ],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-  
-  static LinearGradient get neonGradient => LinearGradient(
-    colors: [
-      neonGreen,
-      neonGreen.withOpacity(0.7),
-    ],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-  
-  // Glow effect for elements
-  static BoxShadow get electricGlow => BoxShadow(
-    color: electricBlue.withOpacity(0.5),
-    blurRadius: 20,
-    spreadRadius: 2,
-  );
-  
-  static BoxShadow get neonGlow => BoxShadow(
-    color: neonGreen.withOpacity(0.5),
-    blurRadius: 20,
-    spreadRadius: 2,
-  );
 }
