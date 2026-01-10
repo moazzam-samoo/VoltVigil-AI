@@ -51,6 +51,9 @@ dependencies:
   # Camera
   camera: ^0.11.0
   
+  # Image Picker for gallery
+  image_picker: ^1.0.7
+  
   # Local Database - TEMPORARILY DISABLED (will enable in Step 5)
   # isar: ^3.1.0+1
   # isar_flutter_libs: ^3.1.0+1

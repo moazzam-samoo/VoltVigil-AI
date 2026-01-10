@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:voltvigil_ai/core/theme/app_theme.dart';
 import 'package:voltvigil_ai/domain/entities/meter_reading.dart';
 import 'package:voltvigil_ai/domain/usecases/calculate_electricity_bill.dart';
-import 'package:voltvigil_ai/presentation/views/scanner/bill_scanner_view.dart';
+import 'package:voltvigil_ai/presentation/views/scanner/bill_upload_options_view.dart';
 import 'package:voltvigil_ai/services/firebase_config_service.dart';
 import 'package:voltvigil_ai/services/gemini_service.dart';
 
@@ -38,8 +38,8 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
         actions: [
           IconButton(
             icon: const Icon(Icons.camera_alt),
-            onPressed: () => Get.to(() => const BillScannerView()),
-            tooltip: 'Scan Bill',
+            onPressed: () => Get.to(() => const BillUploadOptionsView()),
+            tooltip: 'Upload Bill',
           ),
           IconButton(
             icon: const Icon(Icons.language),
@@ -185,7 +185,7 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
     );
   }
   
-  void _calculateBill(BillCalculatorService calculator) {
+  Future<void> _calculateBill(BillCalculatorService calculator) async {
     final prevReading = int.tryParse(_previousReadingController.text) ?? 0;
     final currReading = int.tryParse(_currentReadingController.text) ?? 0;
     
@@ -214,9 +214,38 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
     final bill = calculator.calculateBill(reading);
     final breakdown = calculator.getDetailedBreakdown(bill);
     
-    // Get Gemini analysis
+    // Get Gemini analysis (real API call)
     final geminiService = Get.find<GeminiService>();
-    final analysis = geminiService.getMockAnalysis(bill); // Use mock for now
+    
+    // Show loading for AI analysis
+    Get.dialog(
+      const Center(
+        child: Card(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 16),
+                Text('Analyzing bill with AI...'),
+              ],
+            ),
+          ),
+        ),
+      ),
+      barrierDismissible: false,
+    );
+    
+    final analysisResult = await geminiService.analyzeBill(bill);
+    
+    // Close loading dialog
+    Get.back();
+    
+    // Use analysis if successful, otherwise fallback to mock
+    final analysis = analysisResult['success'] == true
+        ? analysisResult
+        : geminiService.getMockAnalysis(bill);
     
     // Show result dialog
     showDialog(

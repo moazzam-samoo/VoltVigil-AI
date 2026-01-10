@@ -196,7 +196,7 @@ class _BillScannerViewState extends State<BillScannerView> {
                               Text(
                                 _billData!.provider!,
                                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: AppTheme.soft Teal,
+                                  color: AppTheme.softTeal,
                                 ),
                               ),
                           ],

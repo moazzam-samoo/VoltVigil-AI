@@ -10,7 +10,7 @@ class GeminiService extends GetxController {
   final RxString error = ''.obs;
   
   // Your API key - In production, this should be stored securely
-  static const String _apiKey = 'AIzaSyDCRu4X6tJ_pS3b7qSXO8kEXxHEXAMPLE'; // Replace with actual key
+  static const String _apiKey = 'AIzaSyDWBgo2P3yK6f6eJHov3TX3EVZWCmQxdSA';
   
   @override
   void onInit() {
