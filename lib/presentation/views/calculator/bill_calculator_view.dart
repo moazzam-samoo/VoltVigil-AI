@@ -5,6 +5,7 @@ import 'package:voltvigil_ai/domain/entities/meter_reading.dart';
 import 'package:voltvigil_ai/domain/usecases/calculate_electricity_bill.dart';
 import 'package:voltvigil_ai/presentation/views/scanner/bill_scanner_view.dart';
 import 'package:voltvigil_ai/services/firebase_config_service.dart';
+import 'package:voltvigil_ai/services/gemini_service.dart';
 
 /// Bill Calculator Demo Screen
 class BillCalculatorView extends StatefulWidget {
@@ -213,6 +214,10 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
     final bill = calculator.calculateBill(reading);
     final breakdown = calculator.getDetailedBreakdown(bill);
     
+    // Get Gemini analysis
+    final geminiService = Get.find<GeminiService>();
+    final analysis = geminiService.getMockAnalysis(bill); // Use mock for now
+    
     // Show result dialog
     showDialog(
       context: context,
@@ -260,12 +265,86 @@ class _BillCalculatorViewState extends State<BillCalculatorView> {
               ),
               const SizedBox(height: 16),
               
-              // Breakdown
-              Text(
-                breakdown,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontFamily: 'monospace',
+              // AI Analysis Card
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppTheme.darkSurface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.softTeal.withOpacity(0.3)),
                 ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.auto_awesome, color: AppTheme.softTeal, size: 20),
+                        const SizedBox(width: 8),
+                        Text(
+                          'AI Analysis',
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: AppTheme.softTeal,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      analysis['summary'] ?? 'Analysis not available',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppTheme.textPrimary,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Recommendations:',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppTheme.warmAmber,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    ...(analysis['recommendations'] as List<String>).map(
+                      (rec) => Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.check_circle, 
+                              color: AppTheme.warmGold, 
+                              size: 16,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                rec,
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  color: AppTheme.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              
+              // Breakdown
+              ExpansionTile(
+                title: const Text('Detailed Breakdown'),
+                children: [
+                  Text(
+                    breakdown,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontFamily: 'monospace',
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

@@ -7,6 +7,7 @@ import 'package:voltvigil_ai/domain/usecases/calculate_electricity_bill.dart';
 import 'package:voltvigil_ai/firebase_options.dart';
 import 'package:voltvigil_ai/presentation/views/calculator/bill_calculator_view.dart';
 import 'package:voltvigil_ai/services/firebase_config_service.dart';
+import 'package:voltvigil_ai/services/gemini_service.dart';
 
 void main() async {
   // Ensure Flutter is initialized
@@ -24,6 +25,7 @@ void main() async {
   // Register services in GetX
   Get.put(firebaseConfigService);
   Get.put(BillCalculatorService(firebaseConfigService));
+  Get.put(GeminiService());
   
   runApp(const VoltVigilApp());
 }
